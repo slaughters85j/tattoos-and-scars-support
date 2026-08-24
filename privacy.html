@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tattoos and Scars — Privacy Policy</title>
+<meta name="description" content="Privacy Policy for Tattoos and Scars, the private iOS pocket CRM. Your notes stay on your devices and in your own iCloud — nothing is collected." />
+<meta name="robots" content="index,follow" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<style>
+  :root {
+    --bg: #000000;            /* the app's true-black canvas */
+    --card: rgba(28, 28, 30, 0.62);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text: #f5f5f5;
+    --text-dim: #a1a1a6;
+    --text-faint: #6e6d73;
+    --accent: #ff9f0a;        /* Ember — the app talking */
+    --accent-warm: #ffb340;   /* Ember, bright */
+    --accent-deep: #7a5514;   /* Ember, faded out — the app icon's darkest bar */
+    --radius: 22px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Ember fade backdrop — the app icon's own gradient, diffused */
+  .aura {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(58vw 58vw at 16% 8%, rgba(255, 159, 10, 0.26), transparent 60%),
+      radial-gradient(50vw 50vw at 40% 0%, rgba(255, 179, 64, 0.14), transparent 55%),
+      radial-gradient(72vw 72vw at 92% 100%, rgba(122, 85, 20, 0.20), transparent 62%),
+      var(--bg);
+  }
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.035;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 24px 40px;
+  }
+
+  /* Brand */
+  .brand { display: flex; align-items: center; gap: 15px; margin-bottom: 28px; }
+  .brand img {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    filter: drop-shadow(0 8px 22px rgba(255, 159, 10, 0.4));
+  }
+  .brand .wordmark {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 159, 10, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 159, 10, 0.06);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5.5vw, 40px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  h1 .grad {
+    background: linear-gradient(110deg, var(--accent-warm), var(--accent) 45%, var(--accent-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .updated {
+    font-size: 13px;
+    color: var(--text-faint);
+    margin-bottom: 32px;
+  }
+
+  /* Reading card — same charcoal glass + orange→blue top edge as the support card */
+  .card {
+    position: relative;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 36px 34px;
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-warm), var(--accent) 40%, var(--accent-deep));
+  }
+
+  .summary {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    padding: 16px 18px;
+    margin-bottom: 30px;
+    border-radius: 14px;
+    background: rgba(255, 159, 10, 0.07);
+    border: 1px solid rgba(255, 159, 10, 0.16);
+  }
+  .summary strong { color: var(--accent); font-weight: 650; }
+
+  section h2 {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 30px 0 10px;
+  }
+  section:first-of-type h2 { margin-top: 0; }
+
+  p, li {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--text-dim);
+  }
+  p + p { margin-top: 12px; }
+
+  ul { margin: 10px 0 0; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  li::marker { color: var(--accent); }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 34px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .back svg { width: 16px; height: 16px; }
+  .back:hover { text-decoration: none; opacity: 0.85; }
+
+  footer {
+    text-align: center;
+    padding: 30px 24px 40px;
+    color: var(--text-faint);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  footer .rule { width: 40px; height: 1px; background: var(--card-border); margin: 0 auto 18px; }
+  footer a { color: var(--text-faint); text-decoration: underline; }
+  footer a:hover { color: var(--text-dim); }
+
+  @media (max-width: 480px) {
+    main { padding-top: 48px; }
+    .card { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="aura"></div>
+<div class="grain"></div>
+
+<main>
+  <div class="brand">
+    <img src="/icon.png" alt="Tattoos and Scars app icon" width="44" height="44" />
+    <span class="wordmark">Tattoos and Scars</span>
+  </div>
+
+  <span class="hero-tag">Privacy</span>
+  <h1><span class="grad">Privacy Policy</span></h1>
+  <p class="updated">Effective August 24, 2026</p>
+
+  <section class="card" aria-label="Privacy policy">
+    <p class="summary">
+      <strong>The short version:</strong> your notes belong to you. They live on your
+      devices and in your own iCloud account, your written notes about people are
+      encrypted, and nothing is ever sent to me. There is no account, no tracking,
+      and no analytics. The app transmits data only when you explicitly choose to
+      share something.
+    </p>
+
+    <section>
+      <h2>Who this covers</h2>
+      <p>
+        This policy applies to the Tattoos and Scars iOS application ("the app") and this
+        support website. The app is developed and operated by John Saunders
+        ("I", "me", or "the developer").
+      </p>
+    </section>
+
+    <section>
+      <h2>Where your data lives</h2>
+      <p>
+        Everything you record — places, people, notes, tags, visits, and photos of
+        places — is stored on your device and synced through the private iCloud
+        database attached to your own Apple account. That private database is readable
+        only by your devices. I have no server, no access to it, and no copy of it.
+      </p>
+      <p>
+        Your free-text notes about people are additionally encrypted on the device
+        before they are stored or synced. The encryption key is created on your device
+        and travels only through your own iCloud Keychain, so it stays within your
+        Apple account.
+      </p>
+    </section>
+
+    <section>
+      <h2>Location</h2>
+      <p>
+        Location is optional, and every feature that can work without it does. If you
+        grant access, your location is used on the device to show you on the map, to
+        fill in where you are when you save a new place, and — if you grant
+        always-on access — to let iOS tell you when you arrive at a place you have
+        saved. Boundary monitoring is performed by iOS itself. Your location is never
+        transmitted to me or to any third party, and the app keeps no history of your
+        movements — only the coordinates of the places you choose to save.
+      </p>
+    </section>
+
+    <section>
+      <h2>Siri and Apple Intelligence</h2>
+      <p>
+        Siri requests ("who do I know here") are handled on your device through
+        Apple's frameworks, and the app is built so that spoken answers never include
+        a person's name — names appear on screen only. The optional import feature
+        can use Apple Intelligence to suggest tags; that model runs entirely on your
+        device, and the text it reads never leaves it.
+      </p>
+    </section>
+
+    <section>
+      <h2>Data the app does not collect</h2>
+      <ul>
+        <li>No personal information, account, sign-in, or profile.</li>
+        <li>No analytics, telemetry, usage tracking, or advertising identifiers.</li>
+        <li>No third-party services or SDKs of any kind.</li>
+        <li>No purchases and no payment data — the app currently sells nothing.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sharing you initiate</h2>
+      <p>
+        The app can share a place — as plain text or as a link that opens in another
+        copy of the app — but only when you choose to, and you pick exactly which
+        people are included every time. Whatever you share travels through the channel
+        you send it with (Messages, Mail, and so on) under that service's own terms.
+        Nothing is ever shared automatically.
+      </p>
+    </section>
+
+    <section>
+      <h2>If you contact support</h2>
+      <p>
+        If you email me for support, I receive whatever you choose to include in that
+        message — your email address, your description of the issue, and any screenshots
+        or attachments you send. I use this only to respond to and resolve your request,
+        and I don't share it with anyone else.
+      </p>
+    </section>
+
+    <section>
+      <h2>Apple's role</h2>
+      <p>
+        Because the app is distributed through the App Store, Apple may collect
+        information such as download statistics and, if you opt in, crash and usage
+        diagnostics. That data is provided to me only in aggregate and is subject to
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.
+        iCloud sync and iCloud Keychain are likewise Apple services governed by the
+        same policy.
+      </p>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>
+        Tattoos and Scars is not directed at children and does not knowingly collect
+        any information from anyone, including children under 13.
+      </p>
+    </section>
+
+    <section>
+      <h2>Changes to this policy</h2>
+      <p>
+        If this policy changes, I'll update this page and revise the effective date above.
+        Continued use of the app after an update means you accept the revised policy.
+      </p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>
+        Questions about privacy? Reach out from the
+        <a href="/">support page</a> and I'll get back to you.
+      </p>
+    </section>
+
+    <a class="back" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+      Back to support
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="rule"></div>
+  Tattoos and Scars is a private iOS app for remembering the people you meet at places.<br />
+  &copy; 2026 John Saunders. All rights reserved.
+</footer>
+</body>
+</html>

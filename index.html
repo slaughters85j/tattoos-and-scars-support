@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tattoos and Scars — Support</title>
+<meta name="description" content="Support and contact for Tattoos and Scars, the private iOS pocket CRM for the people you meet at places." />
+<meta name="robots" content="index,follow" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<style>
+  :root {
+    --bg: #000000;            /* the app's true-black canvas */
+    --card: rgba(28, 28, 30, 0.62);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text: #f5f5f5;
+    --text-dim: #a1a1a6;
+    --text-faint: #6e6d73;
+    --accent: #ff9f0a;        /* Ember — the app talking */
+    --accent-warm: #ffb340;   /* Ember, bright */
+    --accent-deep: #7a5514;   /* Ember, faded out — the app icon's darkest bar */
+    --radius: 22px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Ember fade backdrop — the app icon's own gradient, diffused */
+  .aura {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(58vw 58vw at 16% 8%, rgba(255, 159, 10, 0.26), transparent 60%),
+      radial-gradient(50vw 50vw at 40% 0%, rgba(255, 179, 64, 0.14), transparent 55%),
+      radial-gradient(72vw 72vw at 92% 100%, rgba(122, 85, 20, 0.20), transparent 62%),
+      var(--bg);
+  }
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.035;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 72px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Brand */
+  .brand { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+  .brand img {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    filter: drop-shadow(0 8px 22px rgba(255, 159, 10, 0.4));
+  }
+  .brand .wordmark {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 159, 10, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 159, 10, 0.06);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    max-width: 16ch;
+  }
+  h1 .grad {
+    background: linear-gradient(110deg, var(--accent-warm), var(--accent) 45%, var(--accent-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lede {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-dim);
+    max-width: 44ch;
+    margin-bottom: 40px;
+  }
+
+  /* Support card — dark charcoal with orange→blue top edge */
+  .card {
+    position: relative;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 34px 30px;
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    text-align: left;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-warm), var(--accent) 40%, var(--accent-deep));
+  }
+  .card h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .card p.sub { font-size: 15px; line-height: 1.6; color: var(--text-dim); margin-bottom: 24px; }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 650;
+    color: #ffffff;
+    background: linear-gradient(180deg, #ffb340, #ff9500);
+    border: none;
+    border-radius: 14px;
+    padding: 15px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    box-shadow: 0 10px 30px rgba(255, 159, 10, 0.38);
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 42px rgba(255, 159, 10, 0.5); filter: brightness(1.05); }
+  .cta:active { transform: translateY(0); }
+  .cta svg { width: 18px; height: 18px; }
+
+  .hints {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--card-border);
+  }
+  .hints h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 14px; }
+  .hints ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .hints li { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--text-dim); }
+  .hints li svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; color: var(--accent); }
+
+  .response {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+  .response .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+  footer {
+    text-align: center;
+    padding: 30px 24px 40px;
+    color: var(--text-faint);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  footer .rule { width: 40px; height: 1px; background: var(--card-border); margin: 0 auto 18px; }
+  footer a { color: var(--text-faint); text-decoration: underline; }
+  footer a:hover { color: var(--text-dim); }
+
+  @media (max-width: 480px) {
+    main { padding-top: 52px; }
+    .card { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="aura"></div>
+<div class="grain"></div>
+
+<main>
+  <div class="brand">
+    <img src="/icon.png" alt="Tattoos and Scars app icon" width="52" height="52" />
+    <span class="wordmark">Tattoos and Scars</span>
+  </div>
+
+  <span class="hero-tag">Support</span>
+  <h1>Help with <span class="grad">Tattoos and Scars</span></h1>
+  <p class="lede">
+    The private iOS pocket CRM for the people you meet at places.
+    Questions, bug reports, or feedback — reach out and you'll hear back from me directly.
+  </p>
+
+  <section class="card" aria-label="Contact support">
+    <h2>Get in touch</h2>
+    <p class="sub">Email is the fastest way to reach support. I read and respond to every message personally.</p>
+
+    <a class="cta" id="mail" href="#" role="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" />
+      </svg>
+      Email Support
+    </a>
+
+    <div class="hints">
+      <h3>To help me help you faster</h3>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          Your iOS version and the app version (Settings inside the app shows both).
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          What you were doing, and what you expected to happen instead.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          A screenshot, if the issue is something you can see — crop out anything personal first.
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          Have an idea or a feature request? Send it over — suggestions are welcome.
+        </li>
+      </ul>
+    </div>
+
+    <div class="response">
+      <span class="dot"></span> Typically a reply within 5–10 business days.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rule"></div>
+  Tattoos and Scars is a private iOS app for remembering the people you meet at places.<br />
+  &copy; 2026 John Saunders. All rights reserved.<br />
+  <a href="/privacy.html">Privacy Policy</a>
+</footer>
+
+<script>
+  // Email is never present as a literal string in this page's source.
+  // It is assembled from character codes at runtime to deter automated
+  // scrapers, then used only to build the mailto: link (never rendered).
+  (function () {
+    var codes = [106,111,104,110,46,115,97,117,110,100,101,114,115,64,117,98,115,45,97,110,97,108,121,116,105,99,115,46,99,111,109];
+    var addr = String.fromCharCode.apply(null, codes);
+
+    var mailEl = document.getElementById("mail");
+    var subject = encodeURIComponent("Tattoos and Scars Support");
+    mailEl.setAttribute("href", "mailto:" + addr + "?subject=" + subject);
+  })();
+</script>
+</body>
+</html>
